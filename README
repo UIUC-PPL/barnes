@@ -1,3 +1,21 @@
+THIS REPOSITORY IS ARCHIVED (December 2026).
+
+The maintained copy of this code is the Barnes-Hut miniapp of Charm++:
+  https://github.com/charmplusplus/miniapps/tree/main/charm++/barnes
+
+Do not use this copy for results on more than one PE. It has four known
+defects, fixed in the miniapp by
+https://github.com/charmplusplus/miniapps/pull/1 :
+  1. the particles of a bucket owned by another PE are never fetched, so
+     those buckets contribute no force;
+  2. an unopened node that is part local and part remote is used by both
+     the local and the remote walk, so its mass counts twice;
+  3. the key ranges of tree pieces are never reset between iterations;
+  4. each PE's tree build is charged to one tree piece in the load
+     balancer's statistics.
+
+----------------------------------------------------------------------
+
 This is a Barnes-Hut simulator written on top of Charm++.
 
 To build:
